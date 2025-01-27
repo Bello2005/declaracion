@@ -92,6 +92,7 @@ texto.innerHTML = `
     <br><br>
     Sin mucho más que decir, dame un beso y comparte este viaje llamado vida de la mano conmigo porque eso es todo lo que quiero. Te amo.
 `;
+texto.style.width = '96%';
 
 // Insertar el título y el texto en el cuadro de diálogo
 cuadroDialogo.appendChild(titulo);
