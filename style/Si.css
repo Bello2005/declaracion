@@ -83,49 +83,7 @@ body {
     border-radius: 50%;
 }
 
-.reproductor {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    width: 70vw;
-    max-width: 250px;
-    z-index: 1; /* Reproductor con z-index bajo */
-}
 
-.reproductor .cancion-info {
-    color: white;
-    font-size: 1rem;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.reproductor button {
-    background: #6a0572;
-    border: none;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: Arial, sans-serif;
-    font-size: 1rem;
-}
-
-.reproductor button:hover {
-    background: #e94560;
-}
-
-.reproductor input[type="range"] {
-    width: 60%;
-    max-width: 80px;
-}
 
 /* Estilo del cuadro de diálogo */
 .cuadro-dialogo {
@@ -174,22 +132,10 @@ body {
     text-shadow: 2px 2px 10px rgba(255, 182, 193, 0.6); /* Sombra para un efecto más bonito */
 }
 
-.titulo {
-    position: absolute;
-    top: 5%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Dancing Script', cursive;
-    font-size: 2.5rem;
-    color: #ffd700;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
-    text-align: center;
-}
-
 .reproductor {
     position: absolute;
-    bottom: 20px; /* Se aleja un poco más del borde inferior */
-    right: 20px; /* Se aleja un poco más del borde derecho */
+    bottom: 20px;
+    right: 20px;
     background: rgba(0, 0, 0, 0.8);
     padding: 15px;
     border-radius: 10px;
@@ -198,13 +144,14 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    width: 70vw; /* Reducimos el ancho del reproductor */
-    max-width: 250px; /* Limite máximo de tamaño */
+    width: 70vw;
+    max-width: 250px;
+    z-index: 1;
 }
 
 .reproductor .cancion-info {
     color: white;
-    font-size: 1rem; /* Reducimos el tamaño de la fuente */
+    font-size: 1rem;
     text-align: center;
     margin-bottom: 10px;
 }
@@ -217,7 +164,7 @@ body {
     border-radius: 5px;
     cursor: pointer;
     font-family: Arial, sans-serif;
-    font-size: 1rem; /* Reducimos el tamaño del botón */
+    font-size: 1rem;
 }
 
 .reproductor button:hover {
@@ -225,8 +172,15 @@ body {
 }
 
 .reproductor input[type="range"] {
-    width: 60%; /* Reducimos el ancho del control de volumen */
-    max-width: 80px; /* Limite máximo */
+    width: 60%;
+    max-width: 80px;
+}
+
+/* Consulta de medios para pantallas pequeñas (menos de 820px de ancho) */
+@media (max-width: 820px) {
+    .reproductor {
+        display: none; /* Oculta el reproductor en pantallas pequeñas */
+    }
 }
 @keyframes parpadeo {
     0%, 100% {
@@ -257,9 +211,3 @@ body {
     }
 }
 
-/* Consulta de medios para pantallas pequeñas (menos de 820px de ancho) */
-@media (max-width: 820px) {
-    .reproductor {
-        display: none; /* Oculta el reproductor en pantallas pequeñas */
-    }
-}

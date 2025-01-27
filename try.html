@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabía que dirías que sí.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="style/Si.css">
+    <style>
+        .reproductor {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            width: 70vw;
+            max-width: 250px;
+            z-index: 1;
+        }
+
+        .reproductor .cancion-info {
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .reproductor button {
+            background: #6a0572;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        .reproductor button:hover {
+            background: #e94560;
+        }
+
+        .reproductor input[type="range"] {
+            width: 60%;
+            max-width: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    // Crear el reproductor
+    const canciones = [
+        {nombre: "Ojitos Lindos", artista: "Bad Bunny", archivo: "audio/ojitosLindos.mp3"},
+        {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "audio/nuestroSueño.mp3"}
+    ];
+
+    const reproductor = document.createElement('div');
+    reproductor.className = 'reproductor';
+
+    const cancionInfo = document.createElement('div');
+    cancionInfo.className = 'cancion-info';
+    cancionInfo.textContent = `${canciones[0].nombre} - ${canciones[0].artista}`;
+
+    reproductor.innerHTML = `
+        <audio id="audio" loop>
+            <source src="${canciones[0].archivo}" type="audio/mp3">
+        </audio>
+        <button id="playPause">▶</button>
+        <input type="range" id="progreso" min="0" max="100" value="0">
+    `;
+
+    reproductor.insertBefore(cancionInfo, reproductor.firstChild);
+    document.body.appendChild(reproductor);
+
+    const audio = document.getElementById('audio');
+    const playPause = document.getElementById('playPause');
+    const progreso = document.getElementById('progreso');
+
+    // Mostrar cuadro de diálogo al cargar la página
+    window.addEventListener('load', () => {
+        const aceptarMusica = confirm("Para continuar debe aceptar la música. ¿Desea aceptar?");
+        if (aceptarMusica) {
+            audio.play().then(() => {
+                playPause.textContent = '⏸'; // Cambiar a ícono de pausa
+            }).catch(error => {
+                console.error("Error al intentar reproducir el audio:", error);
+                alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+            });
+        } else {
+            alert("La música no se reproducirá. Puede activarla más tarde presionando ▶.");
+        }
+    });
+
+    // Reproducir/pausar la canción
+    playPause.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().then(() => {
+                playPause.textContent = '⏸'; // Cambiar a ícono de pausa
+            }).catch(error => {
+                console.error("Error al intentar reproducir el audio:", error);
+                alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+            });
+        } else {
+            audio.pause();
+            playPause.textContent = '▶'; // Cambiar a ícono de reproducción
+        }
+    });
+
+    // Actualizar la barra de progreso
+    audio.addEventListener('timeupdate', () => {
+        progreso.value = (audio.currentTime / audio.duration) * 100 || 0;
+    });
+
+    // Permitir al usuario ajustar la posición del audio
+    progreso.addEventListener('input', (e) => {
+        audio.currentTime = (e.target.value / 100) * audio.duration;
+    });
+</script>
+
+</body>
+</html>

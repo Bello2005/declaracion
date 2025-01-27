@@ -100,26 +100,28 @@ cuadroDialogo.appendChild(texto);
 
 // Agregar el cuadro de diálogo al body
 document.body.appendChild(cuadroDialogo);
-// Datos de las canciones
+
+// Crear el reproductor
 const canciones = [
-    {nombre: "Ojitos Lindos", artista: "Bad Bunny.", archivo: "audio/ojitosLindos.mp3"},
+    {nombre: "Ojitos Lindos", artista: "Bad Bunny", archivo: "audio/ojitosLindos.mp3"},
     {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "audio/nuestroSueño.mp3"}
 ];
 
-// Crear el reproductor
+let indiceActual = 0;
+
 const reproductor = document.createElement('div');
 reproductor.className = 'reproductor';
 
-// Elemento para mostrar la información de la canción
 const cancionInfo = document.createElement('div');
 cancionInfo.className = 'cancion-info';
-cancionInfo.textContent = `${canciones[0].nombre} - ${canciones[0].artista}`;
+cancionInfo.textContent = `${canciones[indiceActual].nombre} - ${canciones[indiceActual].artista}`;
 
 reproductor.innerHTML = `
-    <audio id="audio" loop>
-        <source src="${canciones[0].archivo}" type="audio/mp3">
+    <audio id="audio">
+        <source src="${canciones[indiceActual].archivo}" type="audio/mp3">
     </audio>
     <button id="playPause">▶</button>
+    <input type="range" id="progreso" min="0" max="100" value="0">
 `;
 
 reproductor.insertBefore(cancionInfo, reproductor.firstChild);
@@ -127,43 +129,57 @@ document.body.appendChild(reproductor);
 
 const audio = document.getElementById('audio');
 const playPause = document.getElementById('playPause');
+const progreso = document.getElementById('progreso');
 
-// Reproducir la canción automáticamente cuando cargue la página
-window.onload = () => {
-    audio.play().catch(error => {
-        console.error("No se pudo iniciar la reproducción automáticamente:", error);
-        alert("La reproducción automática está bloqueada. Por favor, haga clic en ▶ para comenzar a escuchar la canción.");
-    });
-};
-
-// Reproducir/pausar la canción
-playPause.addEventListener('click', () => {
-    audio.play().then(() => {
-        if (audio.paused) {
-            playPause.textContent = '▶';
-        } else {
-            playPause.textContent = '⏸';
-        }
-    }).catch(error => {
-        console.error("Error al intentar reproducir el audio:", error);
-        alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
-    });
-
-    if (!audio.paused) {
-        audio.pause();
-        playPause.textContent = '▶';
+// Mostrar cuadro de diálogo al cargar la página
+window.addEventListener('load', () => {
+    const aceptarMusica = confirm("Para continuar debe aceptar la música. ¿Desea aceptar?");
+    if (aceptarMusica) {
+        audio.play().then(() => {
+            playPause.textContent = '⏸'; // Cambiar a ícono de pausa
+        }).catch(error => {
+            console.error("Error al intentar reproducir el audio:", error);
+            alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+        });
+    } else {
+        alert("La música no se reproducirá. Puede activarla más tarde presionando ▶.");
     }
 });
 
-// Barra de progreso
-reproductor.innerHTML += `<input type="range" id="progreso" min="0" max="100" value="0">`;
+// Reproducir/pausar la canción
+playPause.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play().then(() => {
+            playPause.textContent = '⏸'; // Cambiar a ícono de pausa
+        }).catch(error => {
+            console.error("Error al intentar reproducir el audio:", error);
+            alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+        });
+    } else {
+        audio.pause();
+        playPause.textContent = '▶'; // Cambiar a ícono de reproducción
+    }
+});
 
-const progreso = document.getElementById('progreso');
-
+// Actualizar la barra de progreso
 audio.addEventListener('timeupdate', () => {
     progreso.value = (audio.currentTime / audio.duration) * 100 || 0;
 });
 
+// Permitir al usuario ajustar la posición del audio
 progreso.addEventListener('input', (e) => {
     audio.currentTime = (e.target.value / 100) * audio.duration;
+});
+
+// Cambiar a la siguiente canción al terminar la actual
+audio.addEventListener('ended', () => {
+    indiceActual = (indiceActual + 1) % canciones.length;
+    audio.src = canciones[indiceActual].archivo;
+    cancionInfo.textContent = `${canciones[indiceActual].nombre} - ${canciones[indiceActual].artista}`;
+    audio.play().then(() => {
+        playPause.textContent = '⏸';
+    }).catch(error => {
+        console.error("Error al intentar reproducir el audio:", error);
+        alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+    });
 });
