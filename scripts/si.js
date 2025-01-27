@@ -102,8 +102,8 @@ cuadroDialogo.appendChild(texto);
 document.body.appendChild(cuadroDialogo);
 // Datos de las canciones
 const canciones = [
-    {nombre: "Ojitos Lindos", artista: "Bad Bunny.", archivo: "Audio/ojitosLindos.mp3"},
-    {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "Audio/nuestroSueño.mp3"}
+    {nombre: "Ojitos Lindos", artista: "Bad Bunny.", archivo: "audio/ojitosLindos.mp3"},
+    {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "audio/nuestroSueño.mp3"}
 ];
 
 // Crear el reproductor
