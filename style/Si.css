@@ -1,0 +1,265 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #1a1a2e, #16213e, #0f3460);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.estrella {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: parpadeo 2s infinite ease-in-out;
+}
+
+.estrella:nth-child(odd) {
+    animation-duration: 3s;
+}
+
+.planeta {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e94560, #6a0572);
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.8);
+    top: 10%;
+    left: 10%;
+}
+
+.estrella-fugaz {
+    position: absolute;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    animation: movimientoEstrellaFugaz 3s ease-in-out;
+}
+
+.constelacion {
+    position: absolute;
+}
+
+.constelacion .estrella {
+    background-color: rgba(255, 255, 255, 1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.galaxia {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.5;
+    animation: rotarGalaxia 20s linear infinite;
+}
+
+.nave-espacial {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background: silver;
+    border-radius: 30px 30px 0 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.nave-espacial::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 15px;
+    width: 30px;
+    height: 10px;
+    background: orange;
+    border-radius: 50%;
+}
+
+.reproductor {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 70vw;
+    max-width: 250px;
+    z-index: 1; /* Reproductor con z-index bajo */
+}
+
+.reproductor .cancion-info {
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.reproductor button {
+    background: #6a0572;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.reproductor button:hover {
+    background: #e94560;
+}
+
+.reproductor input[type="range"] {
+    width: 60%;
+    max-width: 80px;
+}
+
+/* Estilo del cuadro de diálogo */
+.cuadro-dialogo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    max-width: 800px;
+    max-height: 80%;
+    padding: 30px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(38, 12, 81, 0.9));
+    border-radius: 15px;
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    text-align: justify;
+    line-height: 1.5;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #6a0572 #1a1a2e;
+    z-index: 10; /* Cuadro de diálogo con z-index alto */
+}
+
+.cuadro-dialogo::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cuadro-dialogo::-webkit-scrollbar-thumb {
+    background-color: #6a0572;
+    border-radius: 10px;
+}
+
+.cuadro-dialogo::-webkit-scrollbar-track {
+    background-color: #1a1a2e;
+}
+
+/* Estilo del título */
+.titulo-dialogo {
+    font-family: 'Cursive', 'Brush Script MT', 'Comic Sans MS', sans-serif; /* Tipo de letra bonito */
+    font-size: 2.5rem; /* Tamaño grande */
+    font-weight: bold;
+    text-align: center; /* Centrar el título */
+    color: #FFB6C1; /* Un color rosado para darle un toque bonito */
+    margin-bottom: 20px; /* Espacio debajo del título */
+    text-shadow: 2px 2px 10px rgba(255, 182, 193, 0.6); /* Sombra para un efecto más bonito */
+}
+
+.titulo {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    text-align: center;
+}
+
+.reproductor {
+    position: absolute;
+    bottom: 20px; /* Se aleja un poco más del borde inferior */
+    right: 20px; /* Se aleja un poco más del borde derecho */
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 70vw; /* Reducimos el ancho del reproductor */
+    max-width: 250px; /* Limite máximo de tamaño */
+}
+
+.reproductor .cancion-info {
+    color: white;
+    font-size: 1rem; /* Reducimos el tamaño de la fuente */
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.reproductor button {
+    background: #6a0572;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 1rem; /* Reducimos el tamaño del botón */
+}
+
+.reproductor button:hover {
+    background: #e94560;
+}
+
+.reproductor input[type="range"] {
+    width: 60%; /* Reducimos el ancho del control de volumen */
+    max-width: 80px; /* Limite máximo */
+}
+@keyframes parpadeo {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes movimientoEstrellaFugaz {
+    0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-200px, -200px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+@keyframes rotarGalaxia {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Consulta de medios para pantallas pequeñas (menos de 820px de ancho) */
+@media (max-width: 820px) {
+    .reproductor {
+        display: none; /* Oculta el reproductor en pantallas pequeñas */
+    }
+}

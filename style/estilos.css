@@ -1,0 +1,143 @@
+body {
+    font-family: 'Great Vibes', cursive;
+    margin: 0;
+    padding: 0;
+    
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+}
+
+#contenedor {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+#contenedor p {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    animation: desplazar 60s linear infinite;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 20px;
+}
+
+@keyframes desplazar {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.dialogo {
+    font-family: 'Great Vibes', cursive;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.8);
+    color: #ff6b81;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    font-size: 36px;
+    line-height: 1.5;
+    animation: aparecer 2s ease-out, latido 3s infinite;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+.botones {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.boton {
+    padding: 10px 20px;
+    font-size: 20px;
+    color: #fff;
+    background: #ff6b81;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.boton:hover {
+    background: #ff3d5a;
+    transform: scale(1.1);
+}
+
+.boton.no {
+    position: relative;
+}
+
+.resplandor {
+    border: 2px solid #ff9a9e;
+    box-shadow: 0 0 20px #ff9a9e;
+}
+
+audio {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .dialogo {
+        font-size: 28px;
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .boton {
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+
+    #contenedor p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dialogo {
+        font-size: 22px;
+        padding: 15px;
+    }
+
+    .boton {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+}
