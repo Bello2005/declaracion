@@ -120,7 +120,6 @@ reproductor.innerHTML = `
         <source src="${canciones[0].archivo}" type="audio/mp3">
     </audio>
     <button id="playPause">▶</button>
-    <input type="range" id="volumen" min="0" max="1" step="0.1" value="0.5">
 `;
 
 reproductor.insertBefore(cancionInfo, reproductor.firstChild);
@@ -128,29 +127,43 @@ document.body.appendChild(reproductor);
 
 const audio = document.getElementById('audio');
 const playPause = document.getElementById('playPause');
-const volumen = document.getElementById('volumen');
 
 // Reproducir la canción automáticamente cuando cargue la página
 window.onload = () => {
     audio.play().catch(error => {
-        // En algunos navegadores, la reproducción automática podría ser bloqueada
-        // Asegúrate de que el usuario interactúe para permitir la reproducción
-        console.log("Reproducción automática bloqueada, espere interacción.");
+        console.error("No se pudo iniciar la reproducción automáticamente:", error);
+        alert("La reproducción automática está bloqueada. Por favor, haga clic en ▶ para comenzar a escuchar la canción.");
     });
 };
 
 // Reproducir/pausar la canción
 playPause.addEventListener('click', () => {
-    if (audio.paused) {
-        audio.play();
-        playPause.textContent = '⏸';
-    } else {
+    audio.play().then(() => {
+        if (audio.paused) {
+            playPause.textContent = '▶';
+        } else {
+            playPause.textContent = '⏸';
+        }
+    }).catch(error => {
+        console.error("Error al intentar reproducir el audio:", error);
+        alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+    });
+
+    if (!audio.paused) {
         audio.pause();
         playPause.textContent = '▶';
     }
 });
 
-// Control de volumen
-volumen.addEventListener('input', (e) => {
-    audio.volume = e.target.value;
+// Barra de progreso
+reproductor.innerHTML += `<input type="range" id="progreso" min="0" max="100" value="0">`;
+
+const progreso = document.getElementById('progreso');
+
+audio.addEventListener('timeupdate', () => {
+    progreso.value = (audio.currentTime / audio.duration) * 100 || 0;
+});
+
+progreso.addEventListener('input', (e) => {
+    audio.currentTime = (e.target.value / 100) * audio.duration;
 });
