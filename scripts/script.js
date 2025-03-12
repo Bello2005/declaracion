@@ -44,3 +44,11 @@ musicaFondo.addEventListener('play', () => {
 musicaFondo.volume = 0.3;
 });
 });
+
+
+const dialogo = document.querySelector(".dialogo");
+
+botonSi.addEventListener("click", function () {
+    dialogo.innerHTML = "¡Sabía que dirías que sí!";
+    dialogo.style.animation = "latido 0.5s infinite alternate";
+});

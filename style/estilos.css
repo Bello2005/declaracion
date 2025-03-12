@@ -2,8 +2,7 @@ body {
     font-family: 'Great Vibes', cursive;
     margin: 0;
     padding: 0;
-    
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    background: linear-gradient(135deg, #A778F9, #56B3FA);
     color: #fff;
     overflow: hidden;
     display: flex;
@@ -41,13 +40,13 @@ body {
 }
 
 .dialogo {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Cormorant Garamond', serif;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: rgba(255, 255, 255, 0.8);
-    color: #ff6b81;
+    color: #6a11cb;
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -61,10 +60,12 @@ body {
     0% {
         opacity: 0;
         transform: translate(-50%, -60%);
+        background: rgba(186, 85, 211, 0.8);
     }
     100% {
         opacity: 1;
         transform: translate(-50%, -50%);
+        background: rgba(221, 160, 221, 0.8);
     }
 }
 
@@ -88,7 +89,7 @@ body {
     padding: 10px 20px;
     font-size: 20px;
     color: #fff;
-    background: #ff6b81;
+    background: #6a11cb;
     border: none;
     border-radius: 10px;
     cursor: pointer;
@@ -96,7 +97,7 @@ body {
 }
 
 .boton:hover {
-    background: #ff3d5a;
+    background: #5310a0;
     transform: scale(1.1);
 }
 
@@ -105,8 +106,8 @@ body {
 }
 
 .resplandor {
-    border: 2px solid #ff9a9e;
-    box-shadow: 0 0 20px #ff9a9e;
+    border: 2px solid #6a11cb;
+    box-shadow: 0 0 20px #6a11cb;
 }
 
 audio {
