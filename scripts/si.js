@@ -103,8 +103,8 @@ document.body.appendChild(cuadroDialogo);
 
 // Crear el reproductor
 const canciones = [
-    {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "audio/nuestroSueño.mp3"},
-    {nombre: "Ojitos Lindos", artista: "Bad Bunny", archivo: "audio/ojitosLindos.mp3"}
+    {nombre: "Ojitos Lindos", artista: "Bad Bunny", archivo: "audio/ojitosLindos.mp3"},
+    {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "audio/nuestroSueño.mp3"}
 ];
 
 let indiceActual = 0;
