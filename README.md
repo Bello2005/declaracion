@@ -63,7 +63,7 @@ Para ver la aplicación en acción:
 2. Interactúa con los botones
 3. Disfruta de la experiencia completa
 
-> **Nota**: Asegúrate de tener los archivos de audio en la carpeta `audio/` para una experiencia completa.
+> **⚠️ Importante**: Los archivos de audio originales no están incluidos en el repositorio por motivos de copyright. **Debes añadir tus propias canciones** en formato MP3 en la carpeta `audio/` y actualizar las referencias en los scripts para que la música funcione correctamente.
 
 ---
 
@@ -95,7 +95,13 @@ Para ver la aplicación en acción:
      php -S localhost:8000
      ```
 
-3. **Accede a la aplicación**
+3. **Añade tus propias canciones** 🎵
+   - Crea la carpeta `audio/` si no existe
+   - Añade tus archivos de música en formato MP3
+   - Actualiza las referencias en `scripts/script.js` y `scripts/si.js`
+   - **Nota**: Los archivos de audio originales no están incluidos por copyright
+
+4. **Accede a la aplicación**
    - Navega a `http://localhost:8000` (si usas servidor local)
    - O simplemente abre `index.html` directamente
 
@@ -211,15 +217,175 @@ background: linear-gradient(135deg, #A778F9, #56B3FA);
 background: radial-gradient(circle at 50% 50%, #1a1a2e, #16213e, #0f3460);
 ```
 
-### Agregar Más Canciones
-En `scripts/si.js`, modifica el array de canciones:
+### 🎵 Agregar Tus Propias Canciones (Súper Fácil)
 
-```javascript
-const canciones = [
-    {nombre: "Tu Canción", artista: "Tu Artista", archivo: "audio/tuCancion.mp3"},
-    // Agrega más canciones aquí
-];
+**¡Buenas noticias!** Hemos simplificado el proceso al máximo. Ahora solo necesitas:
+1. Añadir tu archivo MP3 a la carpeta `audio/`
+2. Añadir una línea al archivo JSON
+
+**¡Eso es todo!** No necesitas tocar código JavaScript. 🎉
+
+---
+
+#### 📋 Instrucciones Paso a Paso
+
+##### **Paso 1: Prepara tus archivos de audio**
+
+1. **Convierte tus canciones a formato MP3** (si no lo están ya)
+   - Puedes usar herramientas online como [CloudConvert](https://cloudconvert.com/) o [Online-Convert](https://www.online-convert.com/)
+   - O usa software como Audacity, VLC, etc.
+
+2. **Renombra tus archivos** (opcional pero recomendado):
+   - ✅ **Buenos nombres**: `miCancionFavorita.mp3`, `nuestra_cancion.mp3`, `amor-eterno.mp3`
+   - ❌ **Evita**: `Mi Canción Favorita.mp3` (espacios), `canción.mp3` (caracteres especiales)
+   - 💡 **Tip**: Usa solo letras, números, guiones (`-`) y guiones bajos (`_`)
+
+3. **Coloca los archivos** en la carpeta `audio/`:
+   ```
+   Propuesta-1/
+   └── audio/
+       ├── canciones.json
+       ├── miCancionFavorita.mp3    ← Tu nueva canción aquí
+       ├── otraCancion.mp3          ← Otra canción aquí
+       └── ...
+   ```
+
+---
+
+##### **Paso 2: Edita el archivo `audio/canciones.json`**
+
+1. **Abre el archivo** `audio/canciones.json` con cualquier editor de texto:
+   - Bloc de notas (Windows)
+   - TextEdit (Mac)
+   - VS Code, Sublime Text, o cualquier editor que prefieras
+
+2. **Añade tu canción** al array JSON. El formato es muy simple:
+
+```json
+[
+    {
+        "archivo": "gordo.mp3",
+        "nombre": "Efecto Sonoro",
+        "artista": "Efecto",
+        "tipo": "efecto"
+    },
+    {
+        "archivo": "musicaFondo.mp3",
+        "nombre": "Música de Fondo",
+        "artista": "Fondo",
+        "tipo": "fondo"
+    },
+    {
+        "archivo": "miCancionFavorita.mp3",
+        "nombre": "Mi Canción Favorita",
+        "artista": "Nombre del Artista",
+        "tipo": "cancion"
+    }
+]
 ```
+
+3. **Para cada canción nueva**, añade un objeto con esta estructura:
+   ```json
+   {
+       "archivo": "nombreDelArchivo.mp3",
+       "nombre": "Nombre que quieres mostrar",
+       "artista": "Nombre del artista",
+       "tipo": "cancion"
+   }
+   ```
+
+---
+
+##### **Paso 3: Ejemplo Completo**
+
+Imagina que tienes 3 canciones:
+- `amorEterno.mp3` - "Amor Eterno" de Rocío Dúrcal
+- `besameMucho.mp3` - "Bésame Mucho" de Consuelo Velázquez
+- `laVidaEsBella.mp3` - "La Vida Es Bella" de Il Divo
+
+Tu archivo `canciones.json` se vería así:
+
+```json
+[
+    {
+        "archivo": "gordo.mp3",
+        "nombre": "Efecto Sonoro",
+        "artista": "Efecto",
+        "tipo": "efecto"
+    },
+    {
+        "archivo": "musicaFondo.mp3",
+        "nombre": "Música de Fondo",
+        "artista": "Fondo",
+        "tipo": "fondo"
+    },
+    {
+        "archivo": "amorEterno.mp3",
+        "nombre": "Amor Eterno",
+        "artista": "Rocío Dúrcal",
+        "tipo": "cancion"
+    },
+    {
+        "archivo": "besameMucho.mp3",
+        "nombre": "Bésame Mucho",
+        "artista": "Consuelo Velázquez",
+        "tipo": "cancion"
+    },
+    {
+        "archivo": "laVidaEsBella.mp3",
+        "nombre": "La Vida Es Bella",
+        "artista": "Il Divo",
+        "tipo": "cancion"
+    }
+]
+```
+
+---
+
+##### **Paso 4: Verifica que todo funcione**
+
+1. **Guarda el archivo** `canciones.json`
+2. **Abre** `index.html` en tu navegador
+3. **Haz clic en "Sí"** para ir a la página de la carta
+4. **Verifica** que el reproductor muestre tus canciones
+5. **Prueba** que la música se reproduzca correctamente
+
+---
+
+#### ⚠️ Notas Importantes
+
+1. **Formato JSON válido**:
+   - Cada objeto debe estar separado por comas (`,`)
+   - El último objeto NO debe tener coma al final
+   - Usa comillas dobles (`"`) para las cadenas de texto
+   - No olvides los corchetes `[ ]` al inicio y final
+
+2. **Tipos de audio**:
+   - `"tipo": "efecto"` - Para efectos sonoros (como el sonido del botón "No")
+   - `"tipo": "fondo"` - Para música de fondo en la página principal
+   - `"tipo": "cancion"` - Para canciones en el reproductor principal
+
+3. **Si algo no funciona**:
+   - Verifica que el nombre del archivo en `"archivo"` coincida exactamente con el nombre real del archivo
+   - Asegúrate de que el archivo MP3 esté en la carpeta `audio/`
+   - Revisa la consola del navegador (F12) para ver si hay errores
+   - Verifica que el JSON esté bien formateado (puedes usar [JSONLint](https://jsonlint.com/))
+
+4. **Archivo de ejemplo**:
+   - Si necesitas ayuda, consulta `audio/canciones.ejemplo.json` para ver un ejemplo completo
+
+---
+
+#### 🎯 Resumen Rápido
+
+```
+1. Coloca tu MP3 en audio/
+2. Abre audio/canciones.json
+3. Añade: {"archivo": "tuArchivo.mp3", "nombre": "Tu Canción", "artista": "Tu Artista", "tipo": "cancion"}
+4. ¡Listo! 🎉
+```
+
+> 💡 **Tip Pro**: Si tienes muchas canciones, puedes copiar y pegar el objeto JSON y solo cambiar los valores. ¡Es súper rápido!
 
 ### Modificar el Texto de la Carta
 Edita el contenido en `scripts/si.js` dentro de la variable `texto.innerHTML`.

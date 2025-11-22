@@ -101,85 +101,148 @@ cuadroDialogo.appendChild(texto);
 // Agregar el cuadro de diálogo al body
 document.body.appendChild(cuadroDialogo);
 
-// Crear el reproductor
-const canciones = [
-    {nombre: "Ojitos Lindos", artista: "Bad Bunny", archivo: "audio/ojitosLindos.mp3"},
-    {nombre: "Nuestro Sueño", artista: "Grupo Niche", archivo: "audio/nuestroSueño.mp3"}
-];
-
+// Cargar canciones desde el archivo JSON de configuración
+let canciones = [];
 let indiceActual = 0;
+let archivoAudio = '';
 
-const reproductor = document.createElement('div');
-reproductor.className = 'reproductor';
-
-const cancionInfo = document.createElement('div');
-cancionInfo.className = 'cancion-info';
-cancionInfo.textContent = `${canciones[indiceActual].nombre} - ${canciones[indiceActual].artista}`;
-
-reproductor.innerHTML = `
-    <audio id="audio">
-        <source src="${canciones[indiceActual].archivo}" type="audio/mp3">
-    </audio>
-    <button id="playPause">▶</button>
-    <input type="range" id="progreso" min="0" max="100" value="0">
-`;
-
-reproductor.insertBefore(cancionInfo, reproductor.firstChild);
-document.body.appendChild(reproductor);
-
-const audio = document.getElementById('audio');
-const playPause = document.getElementById('playPause');
-const progreso = document.getElementById('progreso');
-
-// Mostrar cuadro de diálogo al cargar la página
-window.addEventListener('load', () => {
-    const aceptarMusica = confirm("Para continuar debe aceptar la música. ¿Desea aceptar?");
-    if (aceptarMusica) {
-        audio.play().then(() => {
-            playPause.textContent = '⏸'; // Cambiar a ícono de pausa
-        }).catch(error => {
-            console.error("Error al intentar reproducir el audio:", error);
-            alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
-        });
-    } else {
-        alert("La música no se reproducirá. Puede activarla más tarde presionando ▶.");
+// Función para cargar las canciones desde el archivo JSON
+async function cargarCanciones() {
+    try {
+        const response = await fetch('audio/canciones.json');
+        if (!response.ok) {
+            throw new Error('No se pudo cargar el archivo de configuración');
+        }
+        const todasLasCanciones = await response.json();
+        
+        // Filtrar solo las canciones que no son efectos sonoros (para el reproductor principal)
+        canciones = todasLasCanciones.filter(cancion => 
+            !cancion.archivo.includes('gordo') && 
+            !cancion.archivo.includes('musicaFondo')
+        );
+        
+        // Si no hay canciones, mostrar mensaje de ayuda
+        if (canciones.length === 0) {
+            console.warn('No se encontraron canciones en canciones.json. Por favor, añade tus canciones.');
+            canciones = [{
+                nombre: "Añade tus canciones",
+                artista: "Edita audio/canciones.json",
+                archivo: ""
+            }];
+        }
+        
+        // Configurar el archivo de audio inicial
+        if (canciones.length > 0 && canciones[indiceActual].archivo) {
+            archivoAudio = `audio/${canciones[indiceActual].archivo}`;
+        }
+    } catch (error) {
+        console.error('Error al cargar canciones:', error);
+        // Fallback: usar array vacío con mensaje
+        canciones = [{
+            nombre: "Configura tus canciones",
+            artista: "Crea audio/canciones.json",
+            archivo: ""
+        }];
     }
-});
+}
 
-// Reproducir/pausar la canción
-playPause.addEventListener('click', () => {
-    if (audio.paused) {
-        audio.play().then(() => {
-            playPause.textContent = '⏸'; // Cambiar a ícono de pausa
-        }).catch(error => {
-            console.error("Error al intentar reproducir el audio:", error);
-            alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
-        });
+// Función para inicializar el reproductor después de cargar las canciones
+async function inicializarReproductor() {
+    await cargarCanciones();
+    
+    const cancionInfo = document.createElement('div');
+    cancionInfo.className = 'cancion-info';
+    if (canciones.length > 0 && canciones[indiceActual].archivo) {
+        cancionInfo.textContent = `${canciones[indiceActual].nombre} - ${canciones[indiceActual].artista}`;
     } else {
-        audio.pause();
-        playPause.textContent = '▶'; // Cambiar a ícono de reproducción
+        cancionInfo.textContent = "Añade canciones en audio/canciones.json";
+        cancionInfo.style.color = '#ff6b6b';
     }
-});
 
-// Actualizar la barra de progreso
-audio.addEventListener('timeupdate', () => {
-    progreso.value = (audio.currentTime / audio.duration) * 100 || 0;
-});
+    const reproductor = document.createElement('div');
+    reproductor.className = 'reproductor';
 
-// Permitir al usuario ajustar la posición del audio
-progreso.addEventListener('input', (e) => {
-    audio.currentTime = (e.target.value / 100) * audio.duration;
-});
+    reproductor.innerHTML = `
+        <audio id="audio">
+            ${archivoAudio ? `<source src="${archivoAudio}" type="audio/mp3">` : ''}
+        </audio>
+        <button id="playPause">▶</button>
+        <input type="range" id="progreso" min="0" max="100" value="0">
+    `;
 
-// Cambiar a la siguiente canción al terminar la actual
-audio.addEventListener('ended', () => {
-    indiceActual = (indiceActual + 1) % canciones.length;
-    audio.src = canciones[indiceActual].archivo;
-    cancionInfo.textContent = `${canciones[indiceActual].nombre} - ${canciones[indiceActual].artista}`;
-    audio.play().then(() => {
-        playPause.textContent = '⏸';
-    }).catch(error => {
-        console.error("Error al intentar reproducir el audio:", error);
-        alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+    reproductor.insertBefore(cancionInfo, reproductor.firstChild);
+    document.body.appendChild(reproductor);
+
+    const audio = document.getElementById('audio');
+    const playPause = document.getElementById('playPause');
+    const progreso = document.getElementById('progreso');
+
+    // Mostrar cuadro de diálogo al cargar la página
+    window.addEventListener('load', () => {
+        if (canciones.length === 0 || !canciones[0].archivo) {
+            alert("⚠️ No se encontraron canciones configuradas.\n\nPor favor, añade tus canciones en el archivo audio/canciones.json\n\nConsulta el README.md para instrucciones detalladas.");
+            return;
+        }
+        
+        const aceptarMusica = confirm("Para continuar debe aceptar la música. ¿Desea aceptar?");
+        if (aceptarMusica && archivoAudio) {
+            audio.play().then(() => {
+                playPause.textContent = '⏸'; // Cambiar a ícono de pausa
+            }).catch(error => {
+                console.error("Error al intentar reproducir el audio:", error);
+                alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+            });
+        } else if (!archivoAudio) {
+            alert("No hay archivo de audio configurado. Por favor, añade canciones en audio/canciones.json");
+        } else {
+            alert("La música no se reproducirá. Puede activarla más tarde presionando ▶.");
+        }
     });
-});
+
+    // Reproducir/pausar la canción
+    playPause.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().then(() => {
+                playPause.textContent = '⏸'; // Cambiar a ícono de pausa
+            }).catch(error => {
+                console.error("Error al intentar reproducir el audio:", error);
+                alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+            });
+        } else {
+            audio.pause();
+            playPause.textContent = '▶'; // Cambiar a ícono de reproducción
+        }
+    });
+
+    // Actualizar la barra de progreso
+    audio.addEventListener('timeupdate', () => {
+        progreso.value = (audio.currentTime / audio.duration) * 100 || 0;
+    });
+
+    // Permitir al usuario ajustar la posición del audio
+    progreso.addEventListener('input', (e) => {
+        audio.currentTime = (e.target.value / 100) * audio.duration;
+    });
+
+    // Cambiar a la siguiente canción al terminar la actual
+    audio.addEventListener('ended', () => {
+        if (canciones.length === 0) return;
+        
+        indiceActual = (indiceActual + 1) % canciones.length;
+        const nuevaCancion = canciones[indiceActual];
+        
+        if (nuevaCancion.archivo) {
+            audio.src = `audio/${nuevaCancion.archivo}`;
+            cancionInfo.textContent = `${nuevaCancion.nombre} - ${nuevaCancion.artista}`;
+            audio.play().then(() => {
+                playPause.textContent = '⏸';
+            }).catch(error => {
+                console.error("Error al intentar reproducir el audio:", error);
+                alert("Hubo un problema al intentar reproducir el audio. Por favor, revise que el archivo esté disponible.");
+            });
+        }
+    });
+}
+
+// Inicializar el reproductor
+inicializarReproductor();

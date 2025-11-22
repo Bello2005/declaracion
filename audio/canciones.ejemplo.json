@@ -1,0 +1,27 @@
+[
+    {
+        "archivo": "gordo.mp3",
+        "nombre": "Efecto Sonoro",
+        "artista": "Efecto",
+        "tipo": "efecto"
+    },
+    {
+        "archivo": "musicaFondo.mp3",
+        "nombre": "Música de Fondo",
+        "artista": "Fondo",
+        "tipo": "fondo"
+    },
+    {
+        "archivo": "miCancionFavorita.mp3",
+        "nombre": "Mi Canción Favorita",
+        "artista": "Nombre del Artista",
+        "tipo": "cancion"
+    },
+    {
+        "archivo": "otraCancion.mp3",
+        "nombre": "Otra Canción Romántica",
+        "artista": "Otro Artista",
+        "tipo": "cancion"
+    }
+]
+

@@ -1,0 +1,15 @@
+[
+    {
+        "archivo": "gordo.mp3",
+        "nombre": "Efecto Sonoro",
+        "artista": "Efecto",
+        "tipo": "efecto"
+    },
+    {
+        "archivo": "musicaFondo.mp3",
+        "nombre": "Música de Fondo",
+        "artista": "Fondo",
+        "tipo": "fondo"
+    }
+]
+

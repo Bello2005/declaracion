@@ -20,29 +20,66 @@ botonNo.addEventListener('click', (e) => {
     botonNo.style.transform = `translate(${movimientoX}px, ${movimientoY}px)`;
 });
 
+// Cargar configuración de audio desde JSON
+async function cargarConfiguracionAudio() {
+    try {
+        const response = await fetch('audio/canciones.json');
+        if (response.ok) {
+            const canciones = await response.json();
+            
+            // Buscar el efecto sonoro
+            const efecto = canciones.find(c => c.tipo === 'efecto');
+            if (efecto) {
+                const sonidoHover = document.getElementById('sonido-hover');
+                if (sonidoHover) {
+                    sonidoHover.src = `audio/${efecto.archivo}`;
+                }
+            }
+            
+            // Buscar la música de fondo
+            const fondo = canciones.find(c => c.tipo === 'fondo');
+            if (fondo) {
+                const musicaFondo = document.getElementById('musica-fondo');
+                if (musicaFondo) {
+                    musicaFondo.src = `audio/${fondo.archivo}`;
+                }
+            }
+        }
+    } catch (error) {
+        console.warn('No se pudo cargar la configuración de audio, usando valores por defecto:', error);
+    }
+}
+
+// Cargar configuración al iniciar
+cargarConfiguracionAudio();
+
 // Efectos sonoros
 const sonidoHover = document.getElementById('sonido-hover');
 
 botonNo.addEventListener('mouseenter', () => {
-    sonidoHover.currentTime = 0;
-    sonidoHover.play();
+    if (sonidoHover) {
+        sonidoHover.currentTime = 0;
+        sonidoHover.play().catch(e => console.warn('No se pudo reproducir el efecto sonoro:', e));
+    }
 });
 
 // Redirección al presionar "Sí"
 const botonSi = document.querySelector('.boton.si');
 
+// Configurar música de fondo
+const musicaFondo = document.getElementById('musica-fondo');
+if (musicaFondo) {
+    // Ajustar el volumen al cargar el audio
+    musicaFondo.volume = 0.1;
+    
+    // Asegurarse de que el volumen se mantiene al reproducir
+    musicaFondo.addEventListener('play', () => {
+        musicaFondo.volume = 0.3;
+    });
+}
+
 botonSi.addEventListener('click', () => {
-    window.location.href = 'si.html'; // Cambiar por la URL deseada
-
-    const musicaFondo = document.getElementById('musica-fondo');
-
-// Ajustar el volumen al cargar el audio
-musicaFondo.volume = 0.1;
-
-// Asegurarse de que el volumen se mantiene al reproducir
-musicaFondo.addEventListener('play', () => {
-musicaFondo.volume = 0.3;
-});
+    window.location.href = 'si.html';
 });
 
 
